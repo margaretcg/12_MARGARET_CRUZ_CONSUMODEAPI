@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chuck Norris Jokes</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      background-color: #e6f0fa;
+      text-align: center;
+      padding: 40px;
+    }
+    h1 {
+      color: #1e3a8a;
+      font-weight: 600;
+    }
+    #carta {
+      margin-top: 30px;
+      display: flex;
+      justify-content: center;
+    }
+    #chiste {
+      padding: 25px;
+      border-radius: 12px;
+      background: #ffffff;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+      font-size: 18px;
+      color: #1e40af;
+      max-width: 600px;
+      line-height: 1.6;
+      opacity: 1;
+      transition: opacity 0.6s ease;
+      font-weight: 400;
+    }
+    button {
+      background-color: #2563eb;
+      border: none;
+      padding: 12px 20px;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      color: white;
+      transition: background 0.3s;
+      font-family: system-ui, sans-serif;
+    }
+    button:hover {
+      background-color: #1e40af;
+    }
+  </style>
+</head>
+<body>
+  <h1>Chistes de Chuck Norris</h1>
+  <button id="btn">Obtener un chiste</button>
+  <div id="carta">
+    <div id="chiste">Haz clic en el botón.</div>
+  </div>
+
+  <script>
+    const btn = document.getElementById("btn")
+    const chiste = document.getElementById("chiste")
+
+    btn.addEventListener("click", async () => {
+      try {
+        chiste.style.opacity = 0
+        const r = await fetch("https://api.chucknorris.io/jokes/random")
+        const d = await r.json()
+        setTimeout(() => {
+          chiste.textContent = d.value
+          chiste.style.opacity = 1
+        }, 600)
+      } catch (e) {
+        chiste.textContent = "Error al obtener el chiste."
+        chiste.style.opacity = 1
+      }
+    })
+  </script>
+</body>
+</html>
